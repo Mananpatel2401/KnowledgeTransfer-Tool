@@ -10,11 +10,11 @@
 | # | Task | Status | Branch | Depends On |
 |---|------|--------|--------|------------|
 | 1.0 | Repo scaffolding + Docker Compose | ✅ Done | `feat/repo-scaffold` | — |
-| 1.1 | FastAPI skeleton + healthcheck | 🔲 Backlog | `feat/backend-skeleton` | 1.0 |
-| 1.2 | SQLite schema + init script | 🔲 Backlog | `feat/backend-database` | 1.1 |
-| 1.3 | Speech pipeline (Whisper + Pyannote) | 🔲 Backlog | `feat/backend-transcription` | 1.0 |
-| 1.4 | Confluence ingestion pipeline | 🔲 Backlog | `feat/backend-confluence` | 1.1 |
-| 1.5 | File upload + PDF processing | 🔲 Backlog | `feat/backend-upload` | 1.1 |
+| 1.1 | FastAPI skeleton + structured logging | ✅ Done | `feat/backend-skeleton` | 1.0 |
+| 1.2 | SQLite schema + init script | ✅ Done | `feat/backend-database` | 1.1 |
+| 1.3 | Speech pipeline (Whisper + Pyannote) | ✅ Done | `feat/backend-transcription` | 1.0 |
+| 1.4 | Confluence ingestion pipeline | ✅ Done | `feat/backend-confluence` | 1.1 |
+| 1.5 | File upload + PDF processing | ✅ Done | `feat/backend-upload` | 1.1 |
 
 ## Phase 2: Dual Frontends + Auth
 
