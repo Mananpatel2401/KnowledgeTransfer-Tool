@@ -10,12 +10,14 @@ Usage:
 
 import time
 import uuid
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import settings
+from app.database import close_db, init_db
 from app.logging_config import setup_logging
 
 # Initialize structured logging
@@ -29,6 +31,16 @@ def create_app() -> FastAPI:
         FastAPI: Configured application instance with middleware,
         exception handlers, and registered routers.
     """
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        """Manage application startup and shutdown lifecycle."""
+        logger.info("Starting application lifecycle")
+        await init_db()
+        yield
+        await close_db()
+        logger.info("Application shutdown complete")
+
     application = FastAPI(
         title=settings.APP_NAME,
         version=settings.APP_VERSION,
@@ -36,6 +48,7 @@ def create_app() -> FastAPI:
         docs_url="/docs",
         redoc_url="/redoc",
         openapi_url="/openapi.json",
+        lifespan=lifespan,
     )
 
     # ── CORS ──────────────────────────────────────────────
