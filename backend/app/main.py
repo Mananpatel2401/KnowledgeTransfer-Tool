@@ -139,6 +139,10 @@ def create_app() -> FastAPI:
             "ollama_host": settings.OLLAMA_HOST,
         }
 
+    # ── Register Routers ─────────────────────────────────
+    from app.ingestion.router import router as ingestion_router
+    application.include_router(ingestion_router)
+
     logger.info(
         "Application initialized",
         extra={
