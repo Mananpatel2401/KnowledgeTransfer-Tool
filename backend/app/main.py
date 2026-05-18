@@ -140,7 +140,9 @@ def create_app() -> FastAPI:
         }
 
     # ── Register Routers ─────────────────────────────────
+    from app.auth.router import router as auth_router
     from app.ingestion.router import router as ingestion_router
+    application.include_router(auth_router)
     application.include_router(ingestion_router)
 
     logger.info(

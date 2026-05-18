@@ -129,7 +129,7 @@ VALUES (
     'usr_00000000_admin',
     'admin',
     'admin@localhost',
-    '$2b$12$LJ3m4ys3GZ9bJYvYMjPKku6N6qXX7Fv1QH2kXG1hE6JF7F7V7z5Iq',
+    '$2b$12$2QT/6i7oneqmD6k6wgIHc.BWfuhLPK9Ddkils22VMlZoT9eeIRDFi',
     'admin'
 );
 
