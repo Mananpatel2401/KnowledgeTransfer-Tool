@@ -1,22 +1,51 @@
 /**
  * User Q&A Portal — Root Application Component
  *
- * @description Main application shell for the user-facing chat interface.
- * Routes and full UI will be implemented in Task 2.2 / 2.3.
+ * @description Main application shell with routing and auth context.
  */
-function App() {
-  return (
-    <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-          Knowledge Transfer
-        </h1>
-        <p className="mt-3 text-gray-400 text-lg">
-          Q&A Portal — Coming Soon
-        </p>
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import LoginPage from './pages/LoginPage';
+import ChatPage from './pages/ChatPage';
+
+/**
+ * Protected route wrapper — redirects to login if not authenticated.
+ */
+function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
-    </div>
-  )
+    );
+  }
+
+  return user ? children : <Navigate to="/login" replace />;
 }
 
-export default App
+/**
+ * Public route wrapper — redirects to chat if already authenticated.
+ */
+function PublicRoute({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return null;
+  return user ? <Navigate to="/chat" replace /> : children;
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+          <Route path="/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
+          <Route path="*" element={<Navigate to="/chat" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
+
+export default App;
