@@ -30,10 +30,20 @@ class Retriever:
             try:
                 from qdrant_client import QdrantClient
                 self._client = QdrantClient(host=self._host, port=self._port)
+                # Test connection
+                self._client.get_collections()
                 logger.info("Qdrant client connected", extra={"host": self._host, "port": self._port})
             except Exception as e:
-                logger.warning("Qdrant not available, using mock retriever", extra={"error": str(e)})
-                self._client = "mock"
+                logger.warning("Remote Qdrant not available, falling back to local file storage", extra={"error": str(e)})
+                try:
+                    import os
+                    from qdrant_client import QdrantClient
+                    os.makedirs("data/qdrant", exist_ok=True)
+                    self._client = QdrantClient(path="data/qdrant")
+                    logger.info("Local Qdrant client initialized at data/qdrant")
+                except Exception as inner_e:
+                    logger.warning("Local Qdrant also failed, using mock retriever", extra={"error": str(inner_e)})
+                    self._client = "mock"
         return self._client
 
     def _build_sid_filter(self, user_sids: list[str]) -> dict | None:
