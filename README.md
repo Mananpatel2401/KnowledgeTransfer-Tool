@@ -46,7 +46,7 @@ docker-compose.yml → Orchestrates all services
 
 ## 📋 Development
 
-See [BOARD.md](BOARD.md) for the task board and [CLAUDE.md](CLAUDE.md) for development guidelines.
+
 
 ### Branch Strategy
 
