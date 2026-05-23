@@ -285,17 +285,8 @@ To prevent unauthorized metadata from leaking into system logs or execution trac
 
 **6\. Implementation and Development Roadmap**
 
-This phase-based roadmap utilizes **Google Antigravity** and **Claude Code Agent Teams** to orchestrate development tasks, write code, run unit tests, and verify system functionality autonomously \`\`.
+This phase-based roadmap outlines the systematic development of the platform from MVP to full deployment.
 
-      \[ Google Antigravity Agent Manager \]  
-                       |  
-                       \+---\> Phase 1: Local Ingest, Transcription, & DB  
-                       |  
-                       \+---\> Phase 2: Dual Frontends & JWT Login System  
-                       |  
-                       \+---\> Phase 3: Permission Filtering & Verification  
-                       |  
-                       v
 
 ### **Phase 1: MVP Core (Local Ingestion, Transcription, and Database)**
 
@@ -313,7 +304,7 @@ This phase-based roadmap utilizes **Google Antigravity** and **Claude Code Agent
 
 * **Step 3.1:** Implement metadata tagging on document chunks (allowed\_sids and denied\_sids) and configure Qdrant to apply pre-filtering filters during similarity searches \[3\].  
 * **Step 3.2:** Deploy Cross-Encoder reranking locally, configuring the pipeline to process only the pre-filtered search results \[7\].  
-* **Step 3.3:** Use the **Antigravity Browser Subagent** to run automated end-to-end browser tests \`\`. The agent launches Chromium, logs in as different user roles, submits search queries, and verifies that search results are filtered correctly based on permissions.
+* **Step 3.3:** Run automated end-to-end browser tests to verify that search results are filtered correctly based on permissions.
 
 [image1]: <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAYCAYAAABjswTDAAACKUlEQVR4Xu2WTYhNYRjH/4yP8VXGsFAYpUkYKYSF0KSmrCzsGIZsMKFmisLGaCZJrCwoC1aSRik1C1yZWShGFmwUC5KvmRpp1Czw//c8d857X27Xzb3XXZxf/brveZ63c5/znPc95wApKSllZQsdoZ/pR/cTHaKZ8VnAXjrsOc3RfFlRZtG1sGJ+uk88tiyYN9djp2AXp/GaIF9RNiAp9n6UC9kJ6/p/JS22XITFPohyIVVXbCY3lcMuVEGx65EU+zDKhexG8cW20KY4SObTPvoiThRiHZJiH0W5kDYU/3y9BGvGn9hPb8XBQtTR70ies/nooYNx8B+4Tg/Hwb/hGqzYH3RVlBMNdJSeiRPOJnqMHvLj6bSLto7PMBbSbthmfYfc/2qkR+hpOi2I/8Zi+hRW8ADdTufA3mQqQB1/Tmf6/JDN9JyPn9F5tIMuoR+yk8g22kun0j2w9T/BczrvPT++QHd4PC9T6Fn6ko4hWcff6Hlan0zN4QB9TU/SlR7TK7kddquFOvUe9j0i9tHbPhbL6Vd6kTbTiUGuIJPpUroAydXnQ13RRb6CdS6L7sZWH2+E7Qt1VWjZHfWxUHEHaT9seWgZlRzt6Ls+1sfNHR+rU29hm1dFaG1qiQgVooJW0+N0Bf1Ca9w3/lty9By9SjthXV3kcW3Ix/QErPO6O5dhu1+xG/QKrGDdPT3CtDduws5ZNibR2XGQzIgDsE5nqQ3Guhh9iqZUlF/2m3S1hbxBPgAAAABJRU5ErkJggg==>
 
