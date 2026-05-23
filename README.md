@@ -19,20 +19,63 @@ An open-source, self-hosted platform that ingests meeting recordings, Confluence
 
 ## 🚀 Quick Start
 
+You can run this project either fully containerized using Docker, or locally (natively) on your machine.
+
+### Method 1: Using Docker (Recommended)
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed.
+
 ```bash
-# Clone
+# Clone the repository
 git clone https://github.com/Mananpatel2401/KnowledgeTransfer-Tool.git
 cd KnowledgeTransfer-Tool
 
-# Start all services
+# Start all services (Backend, Frontends, Qdrant Vector DB, Ollama)
 docker compose up --build
-
-# Services:
-# - Backend API:      http://localhost:8000
-# - User Frontend:    http://localhost:3000
-# - Admin Frontend:   http://localhost:3001
-# - Qdrant Dashboard: http://localhost:6333/dashboard
 ```
+
+### Method 2: Local Execution (Without Docker)
+
+If you do not have Docker installed, you can run the components natively. The application will automatically fall back to using a local file-based vector database (`data/qdrant`) instead of a Docker container.
+
+**1. Setup & Start Backend (Python 3.11+)**
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --port 8000 --host 0.0.0.0
+```
+
+**2. Start User Q&A Portal (Node.js)**
+```bash
+# In a new terminal window
+cd user-frontend
+npm install
+npm run dev
+```
+
+**3. Start Admin Panel (Node.js)**
+```bash
+# In a new terminal window
+cd admin-frontend
+npm install
+npm run dev
+```
+
+**Optional: Install Ollama**
+For the AI LLM response generation, install [Ollama](https://ollama.com/) on your local machine and run `ollama pull llama3`. If not installed, the app will gracefully fall back to returning raw document excerpts.
+
+---
+
+## 🌐 Services Overview
+
+Once running, access the services at:
+- **User Q&A Portal:** [http://localhost:3000](http://localhost:3000)
+- **Admin Control Panel:** [http://localhost:3001](http://localhost:3001)
+- **Backend API & Swagger Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Qdrant Dashboard (Docker only):** [http://localhost:6333/dashboard](http://localhost:6333/dashboard)
+
 
 ## 📁 Project Structure
 
